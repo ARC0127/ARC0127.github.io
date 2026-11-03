@@ -44,6 +44,11 @@
     .heading-cn { font:16px "Microsoft YaHei",sans-serif; color:var(--muted); margin-left:7px; }
     .news-item { display:grid; grid-template-columns:76px minmax(0,1fr); gap:24px; padding:24px 26px; border-bottom:1px solid var(--line); }
     .news-featured { background:var(--pale); border-left:3px solid var(--blue); border-bottom:0; border-radius:0 5px 5px 0; }
+    .news-journal { background:#f0f7f3; border-left-color:#438260; }
+    .news-journal .news-type { color:#306b49; }
+    .journal-venue { display:table; color:#306b49; background:#edf5ef; padding:3px 8px; border-radius:4px; margin-bottom:8px; }
+    .preprint-note { color:var(--muted); }
+    #world-model-survey .authors sup { color:var(--muted); }
     .news-celebration { position:relative; overflow:hidden; background:linear-gradient(115deg,#f0f5ff,#f8f5ff 75%,#fff8ed); border-left-color:#7960c2; }
     .news-celebration .news-type { color:#6a4aa6; }
     .acceptance-heading { display:flex; align-items:center; gap:13px; flex-wrap:wrap; margin:3px 0 7px; }
@@ -52,10 +57,10 @@
     .celebrate:hover { background:#ffffffa6; }
     .confetti-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
     .confetti-piece { position:absolute; width:7px; height:10px; border-radius:1px; }
-    .conference { color:#6a4aa6; font-weight:600; font-size:14px; }
+    .conference { display:table; color:#6a4aa6; background:#f3effa; padding:3px 8px; border-radius:4px; font-weight:600; font-size:14px; }
     .news-item time { color:var(--muted); font-size:14px; padding-top:1px; line-height:1.6; }
     .news-item time span { display:block; color:var(--ink); font-size:19px; letter-spacing:1px; }
-    .news-type { font-size:14px; font-weight:500; color:var(--blue); line-height:1.6; }
+    .news-type { font-size:14px; font-weight:500; color:var(--muted); line-height:1.6; }
     .news-item .news-type { margin-bottom:9px; }
     .news-item h3 { font-size:21px; margin:3px 0 5px; }
     .news-item p { margin:0; max-width:740px; }
@@ -73,7 +78,7 @@
     .authors strong { color:var(--ink); font-weight:600; }
     .contribution-note { margin:-5px 0 12px; color:#6a4aa6; font-size:12px; }
     .authors sup { color:#6a4aa6; margin-left:1px; }
-    .journal-metric { color:#6a4aa6; font-size:12px; white-space:nowrap; }
+    .journal-metric { color:#306b49; font-size:12px; white-space:nowrap; }
     .paper-description { margin:0; color:#465463; }
     .paper-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; font-size:14px; }
     details { border-top:1px solid var(--line); padding-top:17px; font-size:14px; }
@@ -161,7 +166,25 @@
       </div>
       <section class="news-board" id="news" aria-labelledby="news-heading">
         <div class="section-heading"><h2 id="news-heading">News <span class="heading-cn" data-en="" data-zh="研究动态"></span></h2><span class="news-label" data-en="Latest work & updates" data-zh="最新工作与进展">Latest work & updates</span></div>
-        <div class="news-item news-featured" id="dtrc-release">
+        <div class="news-item" id="world-model-survey-news">
+          <time datetime="2026-11-02"><span data-en="NOV" data-zh="11 月">NOV</span>2026</time>
+          <div>
+            <p class="news-type" data-en="Our survey preprint is now available." data-zh="我们的综述预印本已发布。">Our survey preprint is now available.</p>
+            <h3><a href="https://www.preprints.org/manuscript/202611.0078">From Prediction to Control: A Survey of Closed-Loop World Models for Robot Learning</a></h3>
+            <p class="news-description" data-en="Our survey traces how world-model predictions reach robot behavior through five pathways, connecting four model-design dimensions to learning, planning, execution, and real-robot evaluation. I contributed as a co-first author; the preprint and companion literature repository are now available." data-zh="我们的综述沿五种作用方式梳理世界模型预测如何影响机器人行为，将四个模型设计维度与学习、规划、执行和真机评估联系起来。我参与共同第一作者工作，预印本与配套文献仓库现已公开。">Our survey traces how world-model predictions reach robot behavior through five pathways, connecting four model-design dimensions to learning, planning, execution, and real-robot evaluation. I contributed as a co-first author; the preprint and companion literature repository are now available.</p>
+            <div class="news-links"><a href="https://www.preprints.org/manuscript/202611.0078" data-en="Read paper ↗" data-zh="阅读论文 ↗">Read paper ↗</a><a href="https://github.com/aitofound/awesome-robot-world-model" data-en="Companion repository ↗" data-zh="配套文献仓库 ↗">Companion repository ↗</a></div>
+          </div>
+        </div>
+        <div class="news-item news-featured news-journal" id="bsm2-aeration-news">
+          <time datetime="2026-10-30"><span data-en="OCT" data-zh="10 月">OCT</span>2026</time>
+          <div>
+            <p class="news-type" data-en="🎉 Our paper was accepted in Process Safety and Environmental Protection!" data-zh="🎉 我们的论文已被 Process Safety and Environmental Protection 正式录用！">🎉 Our paper was accepted in Process Safety and Environmental Protection!</p>
+            <h3><a href="https://doi.org/10.1016/j.psep.2026.109794">Anchor-conditioned offline constrained reinforcement learning for energy-efficient operational intensification of BSM2 wastewater aeration control</a></h3>
+            <p class="news-description" data-en="This work combines offline RL with feasible-reference controller selection for BSM2 aeration. Both reference choices yield zero ammonia violation across their 32 selected controllers; the lower-cost reference reduces mean operating cost by 5.50% relative to the high-aeration reference under the evaluated protocol." data-zh="这项工作结合离线强化学习与可行参考控制器选择，优化 BSM2 曝气。在规定的评估条件下，两组各 32 个所选控制器均无氨氮超标，低成本参考组的平均运行成本比高曝气参考组低 5.50%。">This work combines offline RL with feasible-reference controller selection for BSM2 aeration. Both reference choices yield zero ammonia violation across their 32 selected controllers; the lower-cost reference reduces mean operating cost by 5.50% relative to the high-aeration reference under the evaluated protocol.</p>
+            <div class="news-links"><a href="https://doi.org/10.1016/j.psep.2026.109794" data-en="Read paper ↗" data-zh="阅读论文 ↗">Read paper ↗</a></div>
+          </div>
+        </div>
+        <div class="news-item" id="dtrc-release">
           <time datetime="2026-10-06"><span data-en="OCT" data-zh="10 月">OCT</span>2026</time>
           <div>
             <p class="news-type" data-en="Our new paper is now on arXiv." data-zh="我们的新论文已在 arXiv 上发布。">Our new paper is now on arXiv.</p>
@@ -185,6 +208,23 @@
       </section>
       <section id="research" aria-labelledby="research-heading">
         <div class="section-heading"><h2 id="research-heading" data-en="Selected research" data-zh="代表性研究">Selected research</h2><a href="https://scholar.google.com/citations?user=9uCAKdgAAAAJ&amp;hl=en" data-en="All publications ↗" data-zh="全部论文 ↗">All publications ↗</a></div>
+        <article class="publication" id="world-model-survey">
+          <div class="paper-year">2026<span data-en="WORLD MODELS" data-zh="世界模型">WORLD MODELS</span></div>
+          <div><h3><a href="https://www.preprints.org/manuscript/202611.0078">From Prediction to Control: A Survey of Closed-Loop World Models for Robot Learning</a></h3>
+          <p class="venue" data-en="Preprints.org · Review preprint · 2 November 2026" data-zh="Preprints.org · 综述预印本 · 2026 年 11 月 2 日">Preprints.org · Review preprint · 2 November 2026</p>
+          <p class="authors">Hejia Geng<sup>*</sup>, Junzhe Wang<sup>*</sup>, Lingjun Cheng<sup>*</sup>, <strong>Haoyu Wang<sup>*</sup></strong>, Lei Zhang<sup>*</sup>, Junfan Zhu<sup>*</sup>, et al. <a href="https://www.preprints.org/manuscript/202611.0078" data-en="Full author list ↗" data-zh="完整作者列表 ↗">Full author list ↗</a></p>
+          <p class="contribution-note preprint-note" data-en="* Co-first authors (equal contribution)." data-zh="* 共同第一作者（同等贡献）。">* Co-first authors (equal contribution).</p>
+          <p class="paper-description" data-en="This survey asks what makes a world model useful to a robot: its predictions matter through the learner, planner, evaluator, or controller that uses them. We organize model design along four dimensions—prediction space, conditioning, knowledge source, and computation—and identify five ways predictions change behavior: policy features, generated experience, scores, simulated futures for action selection, and prediction–observation residuals for execution correction. The survey connects these choices to policy learning, robot embodiments, real-robot evaluation, and updates from deployment data. A companion repository organizes the surveyed literature by section." data-zh="这篇综述讨论世界模型怎样真正帮助机器人：预测的价值取决于使用它的学习器、规划器、评估器或控制器。我们从预测空间、条件信息、知识来源和计算方式四个维度梳理模型设计，并归纳预测影响行为的五种方式：提供策略特征、生成训练经验、给出评分、模拟候选动作的未来，以及利用预测与观测的残差修正执行。综述将这些选择与策略学习、机器人形态、真机评估和部署数据驱动的更新联系起来，配套仓库按章节整理相关文献。">This survey asks what makes a world model useful to a robot: its predictions matter through the learner, planner, evaluator, or controller that uses them. We organize model design along four dimensions—prediction space, conditioning, knowledge source, and computation—and identify five ways predictions change behavior: policy features, generated experience, scores, simulated futures for action selection, and prediction–observation residuals for execution correction. The survey connects these choices to policy learning, robot embodiments, real-robot evaluation, and updates from deployment data. A companion repository organizes the surveyed literature by section.</p>
+          <div class="paper-links"><a href="https://www.preprints.org/manuscript/202611.0078" data-en="Preprint" data-zh="预印本">Preprint</a><a href="https://github.com/aitofound/awesome-robot-world-model" data-en="Companion repository" data-zh="配套文献仓库">Companion repository</a></div></div>
+        </article>
+        <article class="publication" id="bsm2-aeration">
+          <div class="paper-year">2026<span data-en="PROCESS CONTROL" data-zh="过程控制">PROCESS CONTROL</span></div>
+          <div><h3><a href="https://doi.org/10.1016/j.psep.2026.109794">Anchor-conditioned offline constrained reinforcement learning for energy-efficient operational intensification of BSM2 wastewater aeration control</a></h3>
+          <p class="venue journal-venue" data-en="Process Safety and Environmental Protection · Accepted · Online 30 October 2026" data-zh="Process Safety and Environmental Protection · 已录用 · 2026 年 10 月 30 日在线发表">Process Safety and Environmental Protection · Accepted · Online 30 October 2026</p>
+          <p class="authors"><strong>Haoyu Wang</strong>, Jingcheng Wang, Daye Yang, Shunyu Wu, Jun Rao, Chengtian Cui</p>
+          <p class="paper-description" data-en="This work reduces the operating cost of wastewater aeration while enforcing an effluent-ammonia constraint in Benchmark Simulation Model No. 2 (BSM2). We train four offline RL methods on fixed simulation data to coordinate oxygen transfer in reactors 3–5, then interpolate each learned policy with two feasible reference controllers. A finite grid of complete controllers is evaluated in the nonlinear simulator, selecting the lowest operating cost among those meeting the ammonia violation-time limit. Under the paper's fixed evaluation protocol, both reference choices produce zero ammonia violation for all 32 selected controllers. The lower-cost reference yields a 5.50% lower mean operational cost index than the high-aeration reference, while the latter yields a lower effluent quality index." data-zh="这项工作在 BSM2 污水处理基准中，以出水氨氮约束为前提降低曝气运行成本。我们用固定仿真数据训练四类离线强化学习方法，协调第 3–5 号反应池的氧传递，再将每个学习策略分别与两个可行参考控制器插值。在非线性仿真中评估有限网格上的完整控制器，先筛选满足氨氮超标时长限制的方案，再选择运行成本最低者。在论文规定的评估条件下，两种参考选择得到的各 32 个控制器均无氨氮超标。低成本参考所选控制器的平均运行成本指数比高曝气参考低 5.50%，后者则具有更低的出水水质指数。">This work reduces the operating cost of wastewater aeration while enforcing an effluent-ammonia constraint in Benchmark Simulation Model No. 2 (BSM2). We train four offline RL methods on fixed simulation data to coordinate oxygen transfer in reactors 3–5, then interpolate each learned policy with two feasible reference controllers. A finite grid of complete controllers is evaluated in the nonlinear simulator, selecting the lowest operating cost among those meeting the ammonia violation-time limit. Under the paper's fixed evaluation protocol, both reference choices produce zero ammonia violation for all 32 selected controllers. The lower-cost reference yields a 5.50% lower mean operational cost index than the high-aeration reference, while the latter yields a lower effluent quality index.</p>
+          <div class="paper-links"><a href="https://doi.org/10.1016/j.psep.2026.109794" data-en="Paper" data-zh="论文">Paper</a><span class="venue" data-en="Article 109794 · First author" data-zh="文章编号 109794 · 第一作者">Article 109794 · First author</span><a class="journal-metric" href="https://www.sciencedirect.com/journal/process-safety-and-environmental-protection" title="Publisher-displayed Impact Factor; checked 3 November 2026" data-en="Impact Factor: 7.9" data-zh="影响因子：7.9">Impact Factor: 7.9</a></div></div>
+        </article>
         <article class="publication" id="dtrc">
           <div class="paper-year">2026<span data-en="VISUAL CONTROL" data-zh="视觉控制">VISUAL CONTROL</span></div>
           <div><h3><a href="https://arxiv.org/abs/2610.08960">Directed Temporal Representations for Offline Visual Control</a></h3>
@@ -215,14 +255,14 @@
           <div><h3><a href="https://doi.org/10.1016/j.compag.2026.112221">Energy-efficient high-precision electric seed metering system: achieving high-speed, high-precision seeding with low energy consumption</a></h3>
           <p class="authors"><strong>Haoyu Wang</strong>, Xiaoshuang Zhang, Li Yang, Dongxing Zhang, Tao Cui, Xiantao He, Jinsheng Mu, Lei Bao</p>
           <p class="paper-description" data-en="This work develops high-precision motor control for high-speed electric seed metering. We combine linear active disturbance rejection control with field-oriented control to improve speed regulation and disturbance rejection while reducing energy use. The resulting controller provides a practical foundation for fast, precise agricultural machinery." data-zh="这项工作面向高速电驱排种，实现底层高精度电机控制。我们将线性自抗扰控制与磁场定向控制结合，提升转速控制精度和抗扰能力，同时降低能耗，为高速精密农业装备提供实用的控制基础。">This work develops high-precision motor control for high-speed electric seed metering. We combine linear active disturbance rejection control with field-oriented control to improve speed regulation and disturbance rejection while reducing energy use. The resulting controller provides a practical foundation for fast, precise agricultural machinery.</p>
-          <div class="paper-links"><a href="https://doi.org/10.1016/j.compag.2026.112221" data-en="Paper" data-zh="论文">Paper</a><span class="venue">Computers and Electronics in Agriculture, 254, 112221</span><a class="journal-metric" href="https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture" title="Journal Impact Factor 2025; checked 27 Sep 2026" data-en="2025 Impact Factor: 10.3" data-zh="2025 年影响因子：10.3">2025 Impact Factor: 10.3</a></div></div>
+          <div class="paper-links"><a href="https://doi.org/10.1016/j.compag.2026.112221" data-en="Paper" data-zh="论文">Paper</a><span class="venue journal-venue">Computers and Electronics in Agriculture, 254, 112221</span><a class="journal-metric" href="https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture" title="Journal Impact Factor 2025; checked 27 Sep 2026" data-en="2025 Impact Factor: 10.3" data-zh="2025 年影响因子：10.3">2025 Impact Factor: 10.3</a></div></div>
         </article>
         <article class="publication">
           <div class="paper-year">2024<span data-en="CONTROL" data-zh="控制系统">CONTROL</span></div>
           <div><h3><a href="https://doi.org/10.1016/j.compag.2024.108976">Comparative investigation and evaluation of electric-drive seed-metering systems across diverse speed ranges for enhanced high-precision seeding applications</a></h3>
           <p class="authors"><strong>Haoyu Wang</strong>, Li Yang, Dongxing Zhang, Tao Cui, Xiantao He, Tainpu Xiao, Hongsheng Li, Zhaohui Du, Chunji Xie</p>
           <p class="paper-description" data-en="This work helps guide motor and drive-system selection for intelligent agricultural machinery. We compare five motor configurations under speed changes, disturbances, turn compensation, and section control. The results show where each configuration performs well and where it falls short, providing a reference for future precision-seeding systems and agricultural automation." data-zh="这项工作为农业智能化装备的电机与驱动系统选型提供参考。我们对比了五类电机配置在变速、扰动、转弯补偿和分段控制下的表现，明确各自的优势与不足，为后续精密播种系统的硬件选型和自动化升级提供实验依据。">This work helps guide motor and drive-system selection for intelligent agricultural machinery. We compare five motor configurations under speed changes, disturbances, turn compensation, and section control. The results show where each configuration performs well and where it falls short, providing a reference for future precision-seeding systems and agricultural automation.</p>
-          <div class="paper-links"><a href="https://doi.org/10.1016/j.compag.2024.108976" data-en="Paper" data-zh="论文">Paper</a><span class="venue">Computers and Electronics in Agriculture, 222, 108976</span><a class="journal-metric" href="https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture" title="Journal Impact Factor 2025; checked 27 Sep 2026" data-en="2025 Impact Factor: 10.3" data-zh="2025 年影响因子：10.3">2025 Impact Factor: 10.3</a></div></div>
+          <div class="paper-links"><a href="https://doi.org/10.1016/j.compag.2024.108976" data-en="Paper" data-zh="论文">Paper</a><span class="venue journal-venue">Computers and Electronics in Agriculture, 222, 108976</span><a class="journal-metric" href="https://www.sciencedirect.com/journal/computers-and-electronics-in-agriculture" title="Journal Impact Factor 2025; checked 27 Sep 2026" data-en="2025 Impact Factor: 10.3" data-zh="2025 年影响因子：10.3">2025 Impact Factor: 10.3</a></div></div>
         </article>
       </section>
       <section id="projects" aria-labelledby="projects-heading">
